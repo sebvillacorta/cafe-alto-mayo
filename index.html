@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Café Alto Mayo | Cafetería en Moyobamba</title>
+  <style>
+    :root {
+      --cafe: #6f4e37;
+      --cafe-oscuro: #4a3325;
+      --crema: #f6f1ea;
+      --blanco: #fffaf5;
+      --texto: #2f1f14;
+      --suave: #6a5446;
+      --borde: #e6d8c9;
+      --verde: #1f8f4a;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      color: var(--texto);
+      background: var(--crema);
+      line-height: 1.6;
+    }
+    img { display: block; max-width: 100%; height: auto; }
+    a { color: inherit; }
+
+    /* Navegación */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 250, 245, 0.96);
+      border-bottom: 1px solid var(--borde);
+    }
+    .nav-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .marca {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: var(--cafe);
+      text-decoration: none;
+      letter-spacing: 0.5px;
+    }
+    .menu {
+      list-style: none;
+      display: flex;
+      gap: 18px;
+      margin: 0;
+      padding: 0;
+      flex-wrap: wrap;
+      font-size: 0.95rem;
+    }
+    .menu a {
+      text-decoration: none;
+      color: var(--texto);
+      padding-bottom: 4px;
+      border-bottom: 2px solid transparent;
+    }
+    .menu a:hover { color: var(--cafe); border-bottom-color: var(--cafe); }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      min-height: 72vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 60px 20px;
+      color: #fff;
+      background:
+        linear-gradient(rgba(35, 22, 14, 0.55), rgba(35, 22, 14, 0.55)),
+        url('inicio-banner.webp') center/cover no-repeat;
+    }
+    .hero-contenido {
+      max-width: 760px;
+    }
+    .hero-etiqueta {
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      font-size: 0.85rem;
+      margin: 0 0 10px;
+      color: #f0e3d5;
+    }
+    .logo {
+      font-size: clamp(2.4rem, 6vw, 4.2rem);
+      margin: 0;
+      color: #fffaf5;
+      animation: aparece 1.2s ease-out both;
+    }
+    .lema {
+      font-size: 1.2rem;
+      margin: 16px 0 28px;
+      color: #f3e8db;
+    }
+    .boton {
+      display: inline-block;
+      padding: 13px 26px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 1rem;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+    .boton:hover { transform: translateY(-2px); }
+    .boton-principal { background: #c79a6b; color: #2a1a11; margin: 6px; }
+    .boton-principal:hover { background: #d8ad80; }
+    .boton-secundario { background: transparent; color: #fff; border: 2px solid #f0e3d5; margin: 6px; }
+    .boton-secundario:hover { background: rgba(255,255,255,0.1); }
+
+    /* Animación del logo */
+    @keyframes aparece {
+      from { opacity: 0; transform: translateY(-30px) scale(0.85); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .logo { animation: none; }
+      html { scroll-behavior: auto; }
+      .boton, .tarjeta { transition: none; }
+    }
+
+    /* Secciones */
+    .seccion {
+      padding: 64px 20px;
+    }
+    .seccion-clara { background: var(--crema); }
+    .seccion-blanca { background: #fff; }
+    .contenedor {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .encabezado-seccion {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+    .encabezado-seccion h2 {
+      margin: 0 0 10px;
+      font-size: 2rem;
+      color: var(--cafe);
+    }
+    .encabezado-seccion p {
+      margin: 0;
+      color: var(--suave);
+      font-size: 1.05rem;
+    }
+    .linea {
+      width: 70px;
+      height: 3px;
+      background: #c79a6b;
+      margin: 16px auto 0;
+    }
+
+    /* Carta / productos */
+    .grid-carta {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 24px;
+    }
+    .tarjeta {
+      background: var(--blanco);
+      border: 1px solid var(--borde);
+      border-radius: 10px;
+      overflow: hidden;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .tarjeta:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 24px rgba(74, 51, 37, 0.1);
+    }
+    .tarjeta img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+    }
+    .tarjeta-cuerpo {
+      padding: 16px;
+      text-align: center;
+    }
+    .tarjeta-cuerpo h3 {
+      margin: 0 0 6px;
+      font-size: 1.2rem;
+      color: var(--texto);
+    }
+    .tarjeta-cuerpo .desc {
+      margin: 0 0 10px;
+      color: var(--suave);
+      font-size: 0.95rem;
+    }
+    .precio {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: bold;
+      color: var(--cafe);
+    }
+
+    /* Nosotros */
+    .nosotros {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 36px;
+      align-items: center;
+    }
+    .nosotros img {
+      width: 100%;
+      border-radius: 10px;
+      border: 1px solid var(--borde);
+    }
+    .nosotros h2 {
+      margin: 0 0 14px;
+      font-size: 2rem;
+      color: var(--cafe);
+    }
+    .nosotros p { margin: 0 0 14px; color: #3f2e22; }
+    .lista {
+      padding-left: 18px;
+      margin: 10px 0 0;
+    }
+    .lista li { margin-bottom: 8px; }
+
+    /* Visítanos */
+    .visita-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
+    .caja {
+      background: var(--blanco);
+      border: 1px solid var(--borde);
+      border-radius: 10px;
+      padding: 24px;
+      text-align: center;
+    }
+    .caja h3 {
+      margin: 0 0 10px;
+      color: var(--cafe);
+      font-size: 1.2rem;
+    }
+    .caja p { margin: 6px 0; color: var(--suave); }
+    .wsp {
+      display: inline-block;
+      margin-top: 10px;
+      background: var(--verde);
+      color: #fff;
+      text-decoration: none;
+      padding: 12px 20px;
+      border-radius: 8px;
+      font-weight: bold;
+    }
+    .wsp:hover { background: #18733b; }
+
+    /* Footer */
+    footer {
+      background: #2f1f14;
+      color: #efe3d6;
+      padding: 36px 20px;
+      text-align: center;
+    }
+    footer .marca-footer {
+      font-size: 1.6rem;
+      color: #f5e8d8;
+      margin: 0 0 8px;
+      font-weight: bold;
+    }
+    footer p { margin: 6px 0; color: #d8c8b8; }
+    footer a { color: #f0cfa8; }
+
+    @media (max-width: 900px) {
+      .grid-carta { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .nosotros { grid-template-columns: 1fr; }
+      .visita-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      .grid-carta { grid-template-columns: 1fr; }
+      .menu { gap: 12px; }
+      .hero { min-height: 60vh; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="nav">
+    <div class="nav-inner">
+      <a class="marca" href="#inicio">Café Alto Mayo</a>
+      <ul class="menu">
+        <li><a href="#carta">Carta</a></li>
+        <li><a href="#nosotros">Nosotros</a></li>
+        <li><a href="#visitanos">Visítanos</a></li>
+        <li><a href="#pedido">Pedido</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="hero" id="inicio">
+    <div class="hero-contenido">
+      <p class="hero-etiqueta">Cafetería en Moyobamba</p>
+      <h1 class="logo">Café Alto Mayo</h1>
+      <p class="lema">El sabor que despierta los mejores momentos</p>
+      <a class="boton boton-principal" href="#carta">Ver la carta</a>
+      <a class="boton boton-secundario" href="https://wa.me/51XXXXXXXXX?text=Hola%2C%20quiero%20hacer%20un%20pedido%20en%20Caf%C3%A9%20Alto%20Mayo">Pedir por WhatsApp</a>
+    </div>
+  </header>
+
+  <section class="seccion seccion-clara" id="carta">
+    <div class="contenedor">
+      <div class="encabezado-seccion">
+        <h2>Nuestra carta</h2>
+        <p>Bebidas preparadas al momento, con el sabor de Alto Mayo.</p>
+        <div class="linea"></div>
+      </div>
+
+      <div class="grid-carta">
+        <article class="tarjeta">
+          <img src="cafe-pasado.webp" width="900" height="900" alt="Taza de café pasado caliente">
+          <div class="tarjeta-cuerpo">
+            <h3>Café pasado</h3>
+            <p class="desc">Clásico, aromático y recién filtrado.</p>
+            <p class="precio">S/ 5.00</p>
+          </div>
+        </article>
+
+        <article class="tarjeta">
+          <img src="capuchino-foto.webp" width="900" height="900" alt="Capuchino con arte latte en taza">
+          <div class="tarjeta-cuerpo">
+            <h3>Capuchino</h3>
+            <p class="desc">Espresso con leche cremosa y espuma.</p>
+            <p class="precio">S/ 8.00</p>
+          </div>
+        </article>
+
+        <article class="tarjeta">
+          <img src="chocolate.webp" width="900" height="900" alt="Chocolate caliente servido en taza">
+          <div class="tarjeta-cuerpo">
+            <h3>Chocolate caliente</h3>
+            <p class="desc">Suave, espeso y perfecto para la tarde.</p>
+            <p class="precio">S/ 7.00</p>
+          </div>
+        </article>
+
+        <article class="tarjeta">
+          <img src="sandwich.webp" width="900" height="900" alt="Sándwich de pollo">
+          <div class="tarjeta-cuerpo">
+            <h3>Sándwich de pollo</h3>
+            <p class="desc">Pan fresco con pollo, lechuga y salsas de la casa.</p>
+            <p class="precio">S/ 9.00</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion seccion-blanca" id="nosotros">
+    <div class="contenedor nosotros">
+      <div>
+        <img src="hero.webp" width="1600" height="1000" alt="Granos y preparación de café en barra">
+      </div>
+      <div>
+        <h2>Sobre Café Alto Mayo</h2>
+        <p>Somos una cafetería local que celebra el café de la zona de Alto Mayo. Preparamos cada bebida con cuidado para que disfrutes un buen momento, solo o en compañía.</p>
+        <p>Queremos ofrecerte un espacio cálido, con atención cercana y sabores que se sientan honestos.</p>
+        <ul class="lista">
+          <li>Café seleccionado de origen.</li>
+          <li>Preparaciones al momento.</li>
+          <li>Atención en local y pedidos para llevar.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion seccion-clara" id="visitanos">
+    <div class="contenedor">
+      <div class="encabezado-seccion">
+        <h2>Visítanos</h2>
+        <p>Te esperamos para compartir una buena taza.</p>
+        <div class="linea"></div>
+      </div>
+
+      <div class="visita-grid">
+        <div class="caja">
+          <h3>Horario</h3>
+          <p>Lunes a sábado</p>
+          <p><strong>7:00 a. m. – 8:00 p. m.</strong></p>
+          <p>Domingos: cerrado</p>
+        </div>
+        <div class="caja">
+          <h3>Ubicación</h3>
+          <p>Moyobamba, San Martín</p>
+          <p>Perú</p>
+          <p>Atención en local y para llevar</p>
+        </div>
+        <div class="caja" id="pedido">
+          <h3>Haz tu pedido</h3>
+          <p>Escríbenos y coordinamos tu pedido.</p>
+          <a class="wsp" href="https://wa.me/51XXXXXXXXX?text=Hola%2C%20quiero%20hacer%20un%20pedido%20en%20Caf%C3%A9%20Alto%20Mayo">Pedir por WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p class="marca-footer">Café Alto Mayo</p>
+    <p>El sabor que despierta los mejores momentos</p>
+    <p>Moyobamba, San Martín, Perú</p>
+    <p><a href="#inicio">Volver al inicio</a></p>
+    <p>&copy; 2026 Café Alto Mayo</p>
+  </footer>
+
+</body>
+</html>
